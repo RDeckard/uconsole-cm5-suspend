@@ -1,0 +1,17 @@
+[Unit]
+Description=uConsole R9 long power press (%i)
+BindsTo=dev-input-%i.device
+PartOf=uconsole-suspend-button@%i.service
+After=dev-input-%i.device uconsole-suspend-button@%i.service
+ConditionKernelCommandLine=!uconsole_suspend.manual
+[Service]
+ExecStart=/usr/bin/python3 -IBS /usr/local/lib/uc-veille/long.py %i
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+DevicePolicy=closed
+DeviceAllow=/dev/input/%i r
+CapabilityBoundingSet=
